@@ -4,12 +4,10 @@
 **[4. APIs](#APIs)**  
 - [new Unpi()](#API_Unpi)  
 - [receive()](#API_receive)  
-- [send()](#API_send)
-
+- [send()](#API_send)  
 **[5. Events](#Events)**  
 - [data](#EVT_data)
 - [flushed](#EVT_flushed)
-- [error](#EVT_error)
-
+- [error](#EVT_error)  
 **[6. Appendix](#Appendix)**  
 - Command Type and Subsystem
