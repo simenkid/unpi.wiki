@@ -1,22 +1,3 @@
-unpi
-========================
-Unified Network Processor Interface for Texas Instruments Wireless SoCs.  
-
-[![NPM](https://nodei.co/npm/unpi.png?downloads=true)](https://nodei.co/npm/unpi/)  
-
-[![Travis branch](https://img.shields.io/travis/simenkid/unpi/master.svg?maxAge=2592000)](https://travis-ci.org/simenkid/unpi)
-[![npm](https://img.shields.io/npm/v/unpi.svg?maxAge=2592000)](https://www.npmjs.com/package/unpi)
-[![npm](https://img.shields.io/npm/l/unpi.svg?maxAge=2592000)](https://www.npmjs.com/package/unpi)
-
-## Table of Contents
-
-1. [Overview](#Overview)  
-2. [Installation](#Installation)  
-3. [Usage](#Usage)  
-4. [APIs](#APIs): new Unpi(), receive(), and send()   
-5. [Events](#Events): 'data', 'flushed' and 'error'  
-6. [Appendix](#Appendix): Command types and Subsystems  
-
 <a name="Overview"></a>
 ## 1. Overview
 
@@ -62,13 +43,7 @@ unpi.on('data', function (data) {
 <a name="APIs"></a>
 ## 4. APIs
 
-* [new Unpi()](#API_Unpi)  
-* [receive()](#API_receive)  
-* [send()](#API_send)  
-
-*************************************************
-
-## Unpi Class
+### Unpi Class
 Exposed by `require('unpi')`  
   
 Unpi class also exports its dependencies [DChunks](https://www.npmjs.com/package/dissolve-chunks) and [Concentrate](https://www.npmjs.com/package/concentrate) for your convenient.  
@@ -188,11 +163,6 @@ unpi.send(2, 1, 0, new Buffer([ 0 ]));
 <a name="Events"></a>
 ## 5. Events
 
-* [data](#EVT_data)
-* [flushed](#EVT_flushed)
-* [error](#EVT_error)
-
-*************************************************
 <a name="EVT_data"></a>
 ### unpi.on('data', function (data) { ... })
 The 'data' event will be fired along with the parsed result. Here is an example of the parsed data to show you the format. The `csum` is the checksum calculated from the received binaries. You can use it to check that if the received packet is corrupted.  
