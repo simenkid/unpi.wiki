@@ -12,4 +12,5 @@
 - [error](#EVT_error)  
 
 **[6. Appendix](#Appendix)**  
-- Command Type and Subsystem
+- Command Type
+- Subsystem
