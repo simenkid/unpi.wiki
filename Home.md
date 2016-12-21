@@ -9,11 +9,15 @@ The UNPI packet consists of _sof_, _length_, _cmd0_, _cmd1_, _payload_, and _fcs
 
 It is noted that **UNPI** defines the _length_ field with 2 bytes wide, but some SoCs use [NPI](http://processors.wiki.ti.com/index.php/NPI) in their real transmission (physical layer), the _length_ field just occupies a single byte. (The _length_ field will be normalized to 2 bytes in the transportation layer of NPI stack.)  
 
+<br />
+
 <a name="Installation"></a>
 ## 2. Installation
 
 > $ npm install unpi --save
   
+<br />
+
 <a name="Usage"></a>
 ## 3. Usage
 
@@ -40,6 +44,8 @@ unpi.on('data', function (data) {
 });
 ```
   
+<br />
+
 <a name="APIs"></a>
 ## 4. APIs
 
@@ -58,6 +64,8 @@ var myBuffer = Concentrate().uint8(1).uint8(20).uint16(100).result();
 ```
 
 <a name="API_Unpi"></a>
+<br />
+*************************************************
 ### new Unpi([config])
 Create a new instance of the `Unpi` class.  
   
@@ -113,8 +121,9 @@ unpi.on('data', function (data) {
 });
 ```
 
-*************************************************
 <a name="API_receive"></a>
+<br />
+*************************************************
 ### .receive(buf)
 Feeds the unpi with some binary raw data. You can take the unpi as a generic parser if you don't have any physical transceiver.  
 
@@ -134,8 +143,9 @@ unpi.receive(new Buffer([
 ]));
 ```
 
-*************************************************
 <a name="API_send"></a>
+<br />
+*************************************************
 ### .send(type, subsys, cmdId, payload)
 Send the binaries out through the physical transmitter if there is a `phy` transceiver. The API will return a raw buffer of the packet, you can take it as a generic packet builder. If the `phy` exists, unpi will fire an `'flushed'` event after each command packet flushed to the `phy` transceiver.  
 
@@ -160,6 +170,7 @@ unpi.send(2, 'SYS', 0, new Buffer([ 0 ]));
 unpi.send(2, 1, 0, new Buffer([ 0 ]));
 ```
 
+<br />
 <a name="Events"></a>
 ## 5. Events
 
@@ -188,10 +199,9 @@ unpi.on('data', function (data) {
 });
 ```
 
-<br />  
-
-*************************************************
 <a name="EVT_flushed"></a>
+<br />  
+*************************************************
 ### unpi.on('flushed', function (cmdInfo) { ... })
 After each command packet is sending out to `phy` transceiver, a 'flushed' event will be fired along with the data of command information. The `cmdInfo` object has three properties of `type`, `subsys`, and `cmdId` to indicate which command was send.  
 
@@ -203,10 +213,9 @@ unpi.on('flushed', function (cmdInfo) {
 });
 ```
 
-<br />  
-
-*************************************************
 <a name="EVT_error"></a>
+<br />  
+*************************************************
 ### unpi.on('error', function (err) { ... })
 Fired when any error occurs. Each time unpi finds that there is a corrupted packet with a bad checksum, both an `data` event and an `error` event will be fired along with the parsed result.  
 
@@ -217,8 +226,8 @@ unpi.on('error', function (err, parsedData) {
     console.log(err);   // for example: [Error: Invalid checksum.]
 });
 ```
-<br />  
 
+<br />  
 <a name="Appendix"></a>
 ## 6. Appendix
 
